@@ -8,9 +8,12 @@ const app = express();
 app.use(express.json());
 app.use(cookieParser());
 app.use(cors({
-    origin: "http://localhost:5173",
-    credentials: true,
-}))
+    origin: [
+        "http://localhost:5173",
+        "https://ace-the-interview-joydipinsight-1214s-projects.vercel.app"
+    ],
+    credentials: true
+}));
 
 /* require all the routes here*/
 const authRouter = require("./routes/auth.routes");
