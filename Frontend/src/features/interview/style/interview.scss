@@ -1,0 +1,655 @@
+// Colors
+$theme-primary: #b12d96;
+$theme-light: #d63bab;
+$theme-glow: rgba(177, 45, 150, 0.2);
+
+$bg-dark: #151515;
+$bg-card: #1c1c1c; // Similar but slightly lighter shade than the background
+$border-color: rgba(255, 255, 255, 0.06); // Subtle borders
+
+$text-primary: #ffffff;
+$text-secondary: #a0aec0;
+$text-muted: #737373;
+
+$success-green: #10b981;
+$warning-orange: #fbbf24;
+$error-red: #f87171;
+
+$transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+.interview-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: $bg-dark;
+  color: $text-primary;
+  padding: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  .interview-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    max-width: 800px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+
+    .title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: $text-primary;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+
+      .highlight {
+        color: $theme-primary;
+      }
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: $text-muted;
+    }
+  }
+
+  // Minimalist Split Card
+  .results-card {
+    width: 100%;
+    max-width: 1100px;
+    background-color: $bg-card;
+    border: 1px solid $border-color;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 240px 1fr 240px;
+    min-height: 600px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+
+    @media (max-width: 968px) {
+      grid-template-columns: 200px 1fr;
+    }
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+  }
+
+  // Columns Structure
+  .card-column {
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    &.left-col {
+      border-right: 1px solid $border-color;
+      
+      @media (max-width: 768px) {
+        border-right: none;
+        border-bottom: 1px solid $border-color;
+        padding: 1.5rem;
+      }
+    }
+
+    &.center-col {
+      border-right: 1px solid $border-color;
+      flex: 1;
+
+      @media (max-width: 968px) {
+        border-right: none;
+      }
+
+      @media (max-width: 768px) {
+        border-bottom: 1px solid $border-color;
+      }
+    }
+
+    &.right-col {
+      @media (max-width: 968px) {
+        grid-column: span 2;
+        border-top: 1px solid $border-color;
+      }
+      @media (max-width: 768px) {
+        grid-column: span 1;
+        border-top: none;
+      }
+    }
+  }
+
+  // ==========================
+  // LEFT COLUMN: MINIMAL NAVIGATION
+  // ==========================
+  .sidebar-header {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: $text-muted;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+
+  .nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    @media (max-width: 768px) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: $text-secondary;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      padding: 0.7rem 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: $transition-smooth;
+      border-radius: 8px;
+
+      .nav-icon {
+        color: $text-muted;
+        flex-shrink: 0;
+        transition: $transition-smooth;
+      }
+
+      &:hover {
+        color: $text-primary;
+        background: rgba(255, 255, 255, 0.03);
+        .nav-icon {
+          color: $text-secondary;
+        }
+      }
+
+      &.active {
+        color: $text-primary;
+        font-weight: 600;
+        background: rgba(177, 45, 150, 0.08);
+
+        .nav-icon {
+          color: $theme-light;
+        }
+      }
+    }
+  }
+
+  // ==========================
+  // CENTER COLUMN: MINIMAL ACCORDIONS & ROADMAPS
+  // ==========================
+  .content-header-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .content-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: $text-primary;
+    margin: 0;
+  }
+
+  .count-badge {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: $text-secondary;
+    font-size: 0.725rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 20px;
+  }
+
+  .header-divider-line {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.06);
+    margin-top: 0.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  // Minimalist Accordion List
+  .questions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    .question-item {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid $border-color;
+      border-radius: 0;
+      transition: $transition-smooth;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .question-trigger {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        background: none;
+        border: none;
+        color: $text-primary;
+        font-family: inherit;
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-align: left;
+        padding: 1.25rem 0;
+        cursor: pointer;
+        transition: $transition-smooth;
+
+        &:hover {
+          color: #ffffff;
+          padding-left: 0.25rem;
+        }
+
+        .trigger-left {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          flex: 1;
+        }
+
+        .q-index {
+          background: rgba(177, 45, 150, 0.08);
+          border: 1px solid rgba(177, 45, 150, 0.15);
+          color: $theme-primary;
+          font-size: 0.8rem;
+          font-weight: 700;
+          padding: 0.25rem 0.55rem;
+          border-radius: 4px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-width: 32px;
+          flex-shrink: 0;
+        }
+
+        .question-text {
+          line-height: 1.5;
+        }
+
+        .chevron {
+          width: 14px;
+          height: 14px;
+          color: $text-muted;
+          transition: transform 0.2s ease;
+          flex-shrink: 0;
+        }
+      }
+
+      &.open .chevron {
+        transform: rotate(180deg);
+        color: $theme-primary;
+      }
+
+      .question-content {
+        padding: 0 0 1.5rem 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        .content-subbadge {
+          font-size: 0.65rem;
+          font-weight: 700;
+          letter-spacing: 0.05em;
+          padding: 0.2rem 0.5rem;
+          border-radius: 3px;
+          display: inline-block;
+          margin-top: 0.85rem;
+          align-self: flex-start;
+
+          &.intention-badge {
+            background: rgba(139, 92, 246, 0.1);
+            color: #c084fc;
+            border: 1px solid rgba(139, 92, 246, 0.15);
+          }
+
+          &.answer-badge {
+            background: rgba(16, 185, 129, 0.1);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.15);
+          }
+        }
+
+        .subcontent-text {
+          font-size: 0.9rem;
+          line-height: 1.6;
+          color: $text-secondary;
+          margin: 0;
+        }
+      }
+    }
+  }
+
+  // Preparation Roadmap Timeline
+  .roadmap-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+    padding-left: 2rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, $theme-primary, rgba(255, 255, 255, 0.05));
+    }
+
+    .timeline-item {
+      position: relative;
+
+      .timeline-node {
+        position: absolute;
+        left: -2rem;
+        top: 6px;
+        transform: translateX(3px);
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: $theme-primary;
+        border: 2px solid $bg-dark;
+        box-shadow: 0 0 8px $theme-primary;
+      }
+
+      .timeline-card {
+        background: rgba(255, 255, 255, 0.015);
+        border: 1px solid $border-color;
+        border-radius: 10px;
+        padding: 1.5rem;
+        transition: $transition-smooth;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.03);
+          border-color: rgba(177, 45, 150, 0.3);
+          transform: translateY(-2px);
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .timeline-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+          margin-bottom: 0.75rem;
+
+          .day-badge {
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: rgba(177, 45, 150, 0.08);
+            color: #f08bd1;
+            border: 1px solid rgba(177, 45, 150, 0.15);
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.375rem;
+          }
+
+          .focus-text {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: $text-primary;
+            flex: 1;
+            text-align: right;
+          }
+        }
+
+        .tasks-list {
+          margin: 0;
+          padding-left: 1.25rem;
+
+          .task-item {
+            font-size: 0.875rem;
+            line-height: 1.6;
+            color: $text-secondary;
+            margin-bottom: 0.35rem;
+
+            &:last-child {
+              margin-bottom: 0;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // ==========================
+  // RIGHT COLUMN: METADATA PANEL
+  // ==========================
+  .sidebar-meta-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+
+    .meta-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: $text-muted;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      align-self: flex-start;
+      margin-bottom: 1.25rem;
+    }
+  }
+
+  .meta-divider {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.06);
+    margin: 1.75rem 0;
+  }
+
+  // Match Score Circle
+  .score-ring-wrapper {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    margin-left: auto;
+    margin-right: auto;
+
+    .score-ring-svg {
+      transform: rotate(-90deg);
+      width: 100%;
+      height: 100%;
+      
+      circle {
+        transition: stroke-dashoffset 1.5s ease-out;
+      }
+
+      .fill {
+        filter: drop-shadow(0 0 3px rgba(16, 185, 129, 0.4));
+      }
+    }
+
+    .score-inner-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      line-height: 1;
+
+      .percentage-val {
+        font-size: 2.15rem;
+        font-weight: 800;
+        color: #ffffff;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+
+      .percentage-symbol {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: $text-muted;
+        margin-left: 2px;
+      }
+    }
+  }
+
+  .match-status-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #10b981;
+    margin: 0;
+    text-align: center;
+    letter-spacing: -0.01em;
+  }
+
+  // Skill Gap Minimalist Outline Cards
+  .severity-blocks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+
+    .severity-block {
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      text-align: left;
+      font-size: 0.825rem;
+      font-weight: 600;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      transition: $transition-smooth;
+
+      &:hover {
+        transform: translateX(2px);
+      }
+
+      .gap-skill-name {
+        word-break: break-word;
+      }
+
+      &.severity-high {
+        background: rgba(248, 113, 113, 0.05);
+        border: 1px solid rgba(248, 113, 113, 0.15);
+        color: $error-red;
+      }
+
+      &.severity-medium {
+        background: rgba(251, 191, 36, 0.05);
+        border: 1px solid rgba(251, 191, 36, 0.15);
+        color: $warning-orange;
+      }
+
+      &.severity-low {
+        background: rgba(16, 185, 129, 0.05);
+        border: 1px solid rgba(16, 185, 129, 0.15);
+        color: $success-green;
+      }
+    }
+  }
+
+  .loader-container {
+      width: 100%;
+      max-width: 960px;
+      padding: 4rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: $bg-card;
+      border: 1px solid $border-color;
+      border-radius: 1.5rem;
+      box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.7);
+      margin: 3rem auto;
+      animation: fadeIn 0.4s ease-out;
+
+      .spinner {
+          position: relative;
+          width: 60px;
+          height: 60px;
+          margin-bottom: 1.5rem;
+
+          .double-bounce1,
+          .double-bounce2 {
+              width: 100%;
+              height: 100%;
+              border-radius: 50%;
+              background-color: $theme-primary;
+              opacity: 0.6;
+              position: absolute;
+              top: 0;
+              left: 0;
+              animation: sk-bounce 2.0s infinite ease-in-out;
+          }
+
+          .double-bounce2 {
+              animation-delay: -1.0s;
+              background-color: $theme-light;
+          }
+      }
+
+      .loader-title {
+          font-size: 1.25rem;
+          font-weight: 600;
+          color: $text-primary;
+          margin-bottom: 0.5rem;
+      }
+
+      .loader-subtitle {
+          font-size: 0.875rem;
+          color: $text-muted;
+          text-align: center;
+          max-width: 320px;
+      }
+  }
+
+  .error-alert {
+      width: 100%;
+      max-width: 960px;
+      background: rgba($error-red, 0.08);
+      border: 1px solid rgba($error-red, 0.2);
+      color: #fca5a5;
+      padding: 1rem 1.25rem;
+      border-radius: 0.75rem;
+      margin: 1.5rem auto;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      animation: fadeIn 0.3s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes sk-bounce {
+    0%, 100% {
+        transform: scale(0.0);
+    }
+    50% {
+        transform: scale(1.0);
+    }
+}
